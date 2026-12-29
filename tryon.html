@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtual Try-On | FrameLab Eyewear</title>
+  <link rel="stylesheet" href="css/style.css?v=4">
+</head>
+<body>
+
+<header class="navbar">
+  <a href="index.html" class="logo">FRAMELAB<span>.</span></a>
+
+  <nav class="nav-links">
+    <a href="index.html">Beranda</a>
+    <a href="katalog.html">Katalog Kacamata</a>
+    <a href="tryon.html" class="active">Virtual Try-On</a>
+    <a href="index.html#tentang">Tentang</a>
+  </nav>
+
+  <a href="katalog.html" class="nav-button">Katalog</a>
+</header>
+
+<main class="page-container tryon-page">
+
+  <section class="page-heading">
+    <span class="eyebrow">VIRTUAL EXPERIENCE</span>
+    <h1>Coba Kacamata Secara Virtual</h1>
+    <p>Aktifkan kamera, pilih model, dan temukan gaya yang sesuai denganmu.</p>
+  </section>
+
+  <div class="tryon-layout">
+
+    <section class="camera-section">
+
+      <div class="camera-top">
+        <h2>Live Camera</h2>
+        <span class="live-indicator">
+          <span></span> LIVE PREVIEW
+        </span>
+      </div>
+
+      <div class="camera-container">
+
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="overlay"></canvas>
+
+        <div id="placeholder">
+          <div class="placeholder-content">
+            <div class="camera-icon">◎</div>
+            <h3>Kamera Belum Aktif</h3>
+            <p>Tekan tombol mulai kamera untuk mencoba kacamata.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="camera-status">
+        <span class="status-dot"></span>
+        <span id="status">Kamera belum aktif</span>
+      </div>
+
+      <p id="helpText" class="help-text">
+        Posisikan wajah menghadap kamera agar pendeteksian lebih optimal.
+      </p>
+
+      <div class="camera-buttons">
+        <button type="button" id="startCamera" class="btn btn-primary">
+          Mulai Kamera
+        </button>
+
+        <button type="button" id="stopCamera" class="btn btn-outline" disabled>
+          Hentikan
+        </button>
+
+        <button type="button" id="capture" class="btn btn-dark" disabled>
+          Ambil Foto
+        </button>
+      </div>
+
+    </section>
+
+    <aside class="model-section">
+
+      <div class="panel-heading">
+        <span class="eyebrow">FRAME COLLECTION</span>
+        <h2>Pilih Model Kacamata</h2>
+        <p>Pilih salah satu model berikut.</p>
+      </div>
+
+    <div class="frame-list">
+
+  <!-- 1. CLEAR -->
+  <button class="frame-option active" data-frame="clear">
+    <img src="assets/glasses/clear.png" alt="Clear Frame">
+    <span>Clear Frame</span>
+  </button>
+
+  <!-- 2. LEOPARD -->
+  <button class="frame-option" data-frame="leopard">
+    <img src="assets/glasses/leopard.png" alt="Leopard Frame">
+    <span>Leopard Frame</span>
+  </button>
+
+  <!-- 3. BLACK -->
+  <button class="frame-option" data-frame="black">
+    <img src="assets/glasses/black.png" alt="Simple Square Black">
+    <span>Simple Square Black</span>
+  </button>
+
+  <!-- 4. DAUN -->
+  <button class="frame-option" data-frame="daun">
+    <img src="assets/glasses/daun.png" alt="Cute Leaves">
+    <span>Cute Leaves</span>
+  </button>
+
+  <!-- 5. LOVE -->
+  <button class="frame-option" data-frame="love">
+    <img src="assets/glasses/love.png" alt="Love Pink">
+    <span>Love Pink</span>
+  </button>
+
+  <!-- 6. SILVER -->
+  <button class="frame-option" data-frame="silver">
+    <img src="assets/glasses/silver.png" alt="Classic Silver">
+    <span>Classic Silver</span>
+  </button>
+
+  <!-- 7. SQUARE -->
+  <button class="frame-option" data-frame="square">
+    <img src="assets/glasses/square.png" alt="Yana Black Square">
+    <span>Yana Black Square</span>
+  </button>
+
+</div>
+      <div class="zoom-control">
+
+        <div class="zoom-heading">
+          <div>
+            <h3>Atur Ukuran Kacamata</h3>
+            <p>Sesuaikan ukuran dengan wajah.</p>
+          </div>
+
+          <strong id="zoomValue">100%</strong>
+        </div>
+
+        <div class="zoom-slider">
+          <button type="button" id="zoomOut" aria-label="Perkecil">−</button>
+
+          <input
+            type="range"
+            id="glassesZoom"
+            min="70"
+            max="140"
+            value="100"
+            step="5"
+          >
+
+          <button type="button" id="zoomIn" aria-label="Perbesar">+</button>
+        </div>
+
+        <div class="zoom-labels">
+          <span>70% · Kecil</span>
+          <span>140% · Besar</span>
+        </div>
+
+        <button type="button" id="resetZoom" class="reset-button">
+          ↻ Reset Ukuran
+        </button>
+
+      </div>
+
+      <div class="tryon-tip">
+        <strong>Tips mencoba</strong>
+        <p>Pastikan wajah terlihat jelas, pencahayaan cukup, dan kamera berada sejajar dengan wajah.</p>
+      </div>
+
+    </aside>
+
+  </div>
+
+  <section id="resultPanel" class="result-panel" hidden>
+    <div class="result-heading">
+      <span class="eyebrow">YOUR RESULT</span>
+      <h2>Hasil Virtual Try-On</h2>
+      <p>Berikut hasil foto dengan model kacamata pilihanmu.</p>
+    </div>
+
+    <img id="resultImage" alt="Hasil Virtual Try-On">
+
+    <div class="result-buttons">
+      <button type="button" id="retake" class="btn btn-outline">
+        Coba Lagi
+      </button>
+
+      <button type="button" id="downloadPhoto" class="btn btn-primary">
+        Download Foto
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <a href="index.html" class="logo">FRAMELAB<span>.</span></a>
+  <p>Virtual Try-On Kacamata</p>
+  <span>© 2026 FrameLab Eyewear</span>
+</footer>
+
+<script type="module" src="js/tryon.js?v=4"></script>
+</body>
+</html>
